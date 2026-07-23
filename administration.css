@@ -1,0 +1,221 @@
+/* Reset margins to ensure perfect gap measurements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: darkblue;
+}
+
+/* --- HEADER STYLES --- */
+header {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: 130px; /* Fixed height to contain the elements */
+    background-color: cornflowerblue;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Left Section: Logo */
+.header-left {
+    display: flex;
+    align-items: flex-start;
+    margin-left: 0; /* No gap from the left margin */
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+  margin-top: 10px;
+  margin-left: 5px;
+}
+.vertical-line {
+    width: 2px;
+    background-color: #ccc;
+    height: 180px;
+    margin-left: 8px;
+}
+.header-middle {
+    display: flex;
+    flex-direction: column;
+    margin-left: 5px; /* 5px gap from the vertical line */
+}
+
+.site-name-enclosed {
+    margin-top: 5px; /* 3px gap from the top margin */
+    font-size: 0.99rem; /* Specific font size requested */
+    font-weight: bold;
+    border: 1px solid #333; /* Enclosed section */
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: mediumblue;
+  margin-left: 20px;
+    width: max-content;
+}
+
+.search-bar {
+    margin-top: 65px; /* 20px gap below the website name */
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+  background-color:  aqua;
+    border-radius: 15px;
+    outline: none;
+    width: 200px;
+    margin-left: 10px;
+}
+
+/* Right Section: Notifications & Admin Profile */
+.header-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Aligns elements to the right edge */
+}
+
+.notification-enclosed {
+    margin-top: 3px; /* 5px gap from top margin */
+    margin-right: 1px; /* 5px gap from right margin */
+    border: 1px solid #333; /* Enclosed section */
+    padding: 1px 1px;
+    border-radius: 50%;
+    cursor: pointer;
+  background-color:  darkslategray;
+}
+
+.profile-section {
+    display: flex;
+  flex-direction: row;
+  margin-right: 2px;
+    align-items: center;
+    margin-top: 12px; /* 10px gap from the notification bell */
+    margin-right: 4px; /* 4px gap from the right margin */
+}
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+.admin-name-input {
+    border: 1px solid green;
+    padding: 2.5px 5px;
+    border-radius: 4px;
+    width: 80px;
+  background-color: skyblue;
+    font-size: 0.9rem;
+    outline: none;
+    margin-right: 8px;
+  margin-top: 2px;
+}
+
+/* Status Indicator */
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  margin-top: 2px;
+  
+}
+
+.status-dot.online {
+    background-color: #28a745; /* Green for online */
+    box-shadow: 0 0 5px #28a745;
+}
+
+.status-dot.offline {
+    background-color: #dc3545; /* Red for offline */
+}
+
+/* --- MAIN & FOOTER STYLES --- */
+main {
+    flex: 1; /* Pushes the footer to the bottom of the page */
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #333;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* --- NEW ADDITIONS AND CHANGES --- */
+
+/* 1. Header Stretch Downwards on the left */
+.header-stretch {
+    position: absolute;
+    bottom: -50px;     /* Pulls the div 50px below the bottom edge of the header */
+    left: 0;           /* Sticks it exactly to the left margin */
+    width: 103px;    /* Requested width */
+    height: 50px;      /* Requested height */
+    background-color: cornflowerblue; /* Matches header background color */
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Extends the header shadow down */
+    z-index: 10;
+}
+
+/* 2. Fix centering for the new coded SVG Bell */
+.notification-enclosed {
+    /* Adding Flexbox to perfectly center the SVG within the enclosed box */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. Glowing Rainbow Boundary Line Animation */
+@keyframes rainbowGlow {
+    0% { 
+        box-shadow: 0 0 8px #ff0000; 
+        border-color: #ff0000; 
+    }
+    17% { 
+        box-shadow: 0 0 8px #ff7f00; 
+        border-color: #ff7f00; 
+    }
+    33% { 
+        box-shadow: 0 0 8px #ffff00; 
+        border-color: #ffff00; 
+    }
+    50% { 
+        box-shadow: 0 0 8px #00ff00; 
+        border-color: #00ff00; 
+    }
+    67% { 
+        box-shadow: 0 0 8px #0000ff; 
+        border-color: #0000ff; 
+    }
+    84% { 
+        box-shadow: 0 0 8px #4b0082; 
+        border-color: #4b0082; 
+    }
+    100% { 
+        box-shadow: 0 0 8px #ff0000; 
+        border-color: #ff0000; 
+    }
+}
+
+/* Applies the animation and border to the images */
+.glowing-rainbow {
+    border: 2px solid transparent; 
+    animation: rainbowGlow 4s linear infinite;
+}
+
+/* Ensure the new borders don't mess up the circular shapes */
+.logo, .profile-pic {
+    box-sizing: border-box; 
+}
+
